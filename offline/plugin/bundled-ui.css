@@ -1,0 +1,131 @@
+.offline-bar #plugin-settings { flex: none; }
+@media (max-width: 980px) {
+  .offline-bar #plugin-settings { width: 36px; padding-inline: 0; }
+  .offline-bar #plugin-settings span { display: none; }
+}
+
+.plugin-dialog {
+  width: min(448px, calc(100vw - 24px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 20px 72px #142e5b38;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.plugin-dialog::backdrop { background: #12254759; }
+.plugin-dialog form {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: 0;
+}
+.plugin-dialog header, .plugin-dialog footer, .plugin-dialog h2,
+.plugin-dialog .plugin-toggle, .plugin-dialog .plugin-backup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.plugin-dialog header, .plugin-dialog footer {
+  justify-content: space-between;
+  padding: 14px 22px;
+}
+.plugin-dialog header { border-bottom: 1px solid var(--line); }
+.plugin-dialog h2 { font-size: 18px; font-weight: 680; margin: 0; }
+.plugin-dialog h2 svg { color: var(--accent); width: 21px; height: 21px; }
+.plugin-dialog button {
+  padding: 8px 22px;
+  border: none;
+  border-radius: 9px;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.plugin-dialog button:hover { background: #244dc5; }
+.plugin-dialog button:disabled { opacity: .55; cursor: default; }
+.plugin-dialog .plugin-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  margin-right: -6px;
+  background: transparent;
+  color: var(--muted);
+}
+.plugin-dialog .plugin-close:hover { background: #edf2fa; color: var(--ink); }
+.plugin-dialog .plugin-body { padding: 18px 22px; overflow: auto; overscroll-behavior: contain; }
+.plugin-dialog fieldset { border: 0; min-width: 0; margin: 0; padding: 0; }
+.plugin-dialog label { display: block; font-weight: 550; }
+.plugin-dialog small { display: block; color: var(--muted); margin-top: 4px; font-size: 12px; font-weight: 400; }
+.plugin-dialog select, .plugin-dialog input[type="number"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 7px;
+  padding: 8px 10px;
+  border: 1px solid #d7dfed;
+  border-radius: 9px;
+  background: white;
+  color: #304669;
+  font: inherit;
+  font-weight: 400;
+}
+.plugin-dialog .plugin-toggle {
+  margin-block: 16px;
+  padding-block: 15px;
+  justify-content: space-between;
+  border-block: 1px solid var(--line);
+  cursor: pointer;
+}
+.plugin-dialog input[type="checkbox"] {
+  appearance: none;
+  cursor: pointer;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  padding: 3px;
+  border: none;
+  border-radius: 16px;
+  background: #acbad0;
+}
+.plugin-dialog input[type="checkbox"]::before {
+  display: block;
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 4px #13295330;
+}
+.plugin-dialog input[type="checkbox"]:checked { background: var(--accent); }
+.plugin-dialog input[type="checkbox"]:checked::before { transform: translateX(16px); }
+.plugin-dialog .plugin-paging { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.plugin-dialog .plugin-backup {
+  gap: 7px;
+  margin: 18px 0 0;
+  color: #435f9d;
+  background: #eff4ff;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+}
+.plugin-dialog .plugin-backup svg { flex: none; width: 16px; height: 16px; }
+.plugin-dialog footer { border-top: 1px solid var(--line); color: #16765b; font-size: 13px; }
+.plugin-dialog .plugin-error { color: #ac3434; }
+@media (max-width: 440px), (max-height: 540px) {
+  .plugin-dialog { border-radius: 16px; font-size: 13px; }
+  .plugin-dialog header, .plugin-dialog footer { padding: 10px 16px; }
+  .plugin-dialog .plugin-body { padding: 14px 16px; }
+  .plugin-dialog .plugin-toggle { margin-block: 12px; padding-block: 12px; }
+  .plugin-dialog .plugin-paging { gap: 10px; }
+  .plugin-dialog .plugin-backup { margin-top: 14px; padding: 8px; }
+}

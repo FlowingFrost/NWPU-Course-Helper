@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>插件设置 · 翱翔选课助手 · HTML 版</title>
+  <link rel="icon" href="favicon.png">
+  <style>
+    * { box-sizing: border-box; }
+    body { min-width: 340px; margin: 0; padding: 20px; color: #172846; background: #f5f7fc; font: 14px/1.55 system-ui,"Microsoft YaHei",sans-serif; }
+    main { max-width: 540px; margin: auto; }
+    header, footer, .toggle { display: flex; align-items: center; gap: 10px; }
+    header { margin-bottom: 18px; }
+    h1 { margin: 0; font-size: 19px; font-weight: 680; }
+    .brand { font-size: 12px; color: #63728a; }
+    fieldset { margin: 0; min-width: 0; padding: 0 18px; border: 1px solid #e1e6f0; border-radius: 14px; background: white; }
+    .group { padding: 16px 0; }
+    .group + .group { border-top: 1px solid #e1e6f0; }
+    label { display: block; font-weight: 600; }
+    p { color: #526581; font-size: 12px; margin: 5px 0 0; }
+    input, select, button { font: inherit; accent-color: #335fe3; }
+    input[type="number"], select { min-width: 0; width: 100%; padding: 7px 10px; margin-top: 7px; border-radius: 8px; border: 1px solid #d7dfed; color: #304669; background: white; }
+    input[type="checkbox"] { width: 16px; height: 16px; margin: 0; }
+    .toggle, select, button { cursor: pointer; }
+    .timing { display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap: 14px; }
+    footer { margin-top: 16px; }
+    button { padding: 8px 24px; background: #335fe3; color: white; border: none; box-shadow: 0 2px 5px #244cad1a; font-weight: 550; border-radius: 9px; }
+    button:hover { background: #244dc5; }
+    button:disabled { opacity: .6; cursor: wait; }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #91b6ff; outline-offset: 2px; }
+    #saved { color: #16765b; font-size: 13px; }
+    #saved.error { color: #ac3434; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="favicon.png" width="36" height="36" alt="">
+      <div><div class="brand">翱翔选课助手 · HTML 版</div><h1>插件设置</h1></div>
+    </header>
+    <form id="settings">
+      <fieldset disabled>
+        <div class="group">
+          <label for="category">加入候选时的默认类别</label>
+          <select id="category">
+            <option value="elective">非必修（可选零门或多门）</option>
+            <option value="required">必修（必选其一）</option>
+          </select>
+        </div>
+        <div class="group">
+          <label class="toggle"><input type="checkbox" id="showUpdateResult" aria-describedby="result-hint">更新课程信息后展示结果</label>
+          <p id="result-hint">更新完成后显示变动数量。详细记录可在选课助手的「通知」页查看。</p>
+        </div>
+        <div class="group timing">
+          <div>
+            <label for="pageLimit">翻页上限</label>
+            <input id="pageLimit" type="number" required min="1" max="20" step="1" aria-describedby="limit-hint">
+            <p id="limit-hint">每门课最多查询 1 至 20 页。</p>
+          </div>
+          <div>
+            <label for="pageDelay">翻页间隔（毫秒）</label>
+            <input id="pageDelay" type="number" required min="200" max="5000" step="100" aria-describedby="delay-hint">
+            <p id="delay-hint">适当延长间隔可减少教务系统限流。</p>
+          </div>
+        </div>
+      </fieldset>
+      <footer>
+        <button id="save" type="submit" disabled>保存</button>
+        <span id="saved" role="status"></span>
+      </footer>
+    </form>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -10,6 +10,8 @@
     "preview": "vite preview",
     "test:ext": "tsx --test extension/test/*.test.ts",
     "build:ext": "node extension/build.mjs",
+    "build:offline": "node offline/plugin/build.mjs --bundled releases/browser-extension && node offline/build.mjs releases/翱翔选课助手.html",
+    "test:offline": "node offline/test.mjs releases/翱翔选课助手.html && node offline/test.mjs --bundled releases/browser-extension && node offline/plugin/test.mjs --bundled releases/browser-extension",
     "pack": "node scripts/pack.mjs",
     "pack:win": "node scripts/pack.mjs --target win-x64",
     "pack:linux": "node scripts/pack.mjs --target linux-x64",

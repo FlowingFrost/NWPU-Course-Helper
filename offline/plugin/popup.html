@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>翱翔选课助手 · HTML 版</title>
+  <link rel="icon" href="favicon.png">
+  <style>
+    * { box-sizing: border-box; }
+    body { width: 336px; margin: 0; background: #f5f7fc; color: #172846; font: 13px/1.55 system-ui,"Microsoft YaHei",sans-serif; }
+    header, .row, button, #status { display: flex; align-items: center; }
+    header { gap: 10px; background: white; border-bottom: 1px solid #e1e6f0; padding: 15px 18px; }
+    h1 { margin: 0; font-size: 16px; font-weight: 680; }
+    main { padding: 14px 16px 16px; }
+    section { padding: 10px 14px 13px; margin-bottom: 14px; background: white; border: 1px solid #e1e6f0; border-radius: 14px; }
+    .row { justify-content: space-between; }
+    #status { font-size: 14px; font-weight: 600; gap: 8px; }
+    #status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #e7a13f; }
+    #status[data-state="ready"]::before { background: #21a97b; }
+    #status[data-state="error"]::before { background: #d34e4e; }
+    p { margin: 5px 0 0; color: #526581; overflow-wrap: anywhere; }
+    strong { color: #172846; }
+    button, a { font: inherit; font-weight: 550; cursor: pointer; }
+    a { display: inline-block; margin-top: 8px; color: #2c56d7; text-underline-offset: 3px; }
+    button { justify-content: center; gap: 6px; width: 100%; min-height: 38px; border-radius: 9px; border: 1px solid #d7dfed; background: white; color: #304669; }
+    button:hover { background: #edf2fa; }
+    button:disabled { opacity: .6; cursor: wait; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #91b6ff; outline-offset: 2px; }
+    #refresh { color: #2c56d7; font-size: 12px; min-height: 28px; width: auto; border: none; margin-right: -6px; }
+    #open { background: #335fe3; color: white; border-color: #335fe3; box-shadow: 0 2px 5px #244cad1a; margin-bottom: 8px; }
+    #open:hover { background: #244dc5; }
+    #warning { color: #ac3434; margin-top: 10px; }
+    [hidden], #warning:empty { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="favicon.png" width="28" height="28" alt="">
+    <h1>翱翔选课助手 · HTML 版</h1>
+  </header>
+  <main>
+    <section aria-label="连接状态">
+      <div class="row">
+        <span id="status" role="status">正在检查连接…</span>
+        <button id="refresh" type="button">重新检测</button>
+      </div>
+      <p id="summary"></p>
+      <div id="access" hidden>
+        <p>在扩展详情中开启<strong>“允许访问文件网址”</strong>，然后刷新已打开的选课助手页面。</p>
+        <a id="details" href="#">打开扩展详情</a>
+      </div>
+    </section>
+    <button id="open" type="button">打开选课助手</button>
+    <button id="options" type="button">插件设置</button>
+    <p id="warning" role="alert"></p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
